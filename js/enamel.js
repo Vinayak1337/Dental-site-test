@@ -151,7 +151,7 @@ window.createEnamel = function createEnamel(canvas) {
       vec3 d = (r - centre)*stretch;
       return 1. - smoothstep(.34, 1., dot(d, d));
     }
-    // Soft studio reflection bands, cooler fill below the crown, and a
+    // Soft studio reflection bands, warm fill below the crown, and a
     // narrow shadow from the stationary glass loop. No texture fetches.
     void main() {
       vec3 n = normalize(N);
@@ -166,33 +166,33 @@ window.createEnamel = function createEnamel(canvas) {
       vec3 color;
       if (material == 0) {
         float light = smoothstep(-.025, 1.114, keyLight);
-        color = mix(vec3(.355,.513,.776), vec3(1.04,1.024,1.), light);
+        color = mix(vec3(.718,.473,.397), vec3(1.043,1.023,.985), light);
         float occlusion = (1. - smoothstep(.03,.38,abs(local.x))) * (1. - smoothstep(-.42,.03,local.y));
-        color += vec3(.132,.095,.095) * pow(max(0., -n.y),1.5);
-        color += vec3(.069,.066,.04)*max(0.,-local.y);
+        color += vec3(.17,.11,.08) * pow(max(0., -n.y),1.5);
+        color += vec3(.073,.055,.029)*max(0.,-local.y);
         color *= 1. - .41*occlusion;
-        // The glass loop casts a thin blue shadow across the enamel.
+        // The glass loop casts a thin amber shadow across the enamel.
         float strand = abs(P.y - .29*P.x + .188);
-        color -= vec3(.142,.109,.058)*(1.-smoothstep(.005,.18,strand))*(.35+.65*n.z);
-        color += vec3(.13,.164,.19)*high + .21*strip + .105*left
+        color -= vec3(.062,.139,.151)*(1.-smoothstep(.005,.18,strand))*(.35+.65*n.z);
+        color += vec3(.207,.169,.113)*high + .21*strip + .105*left
           + .28*windowLight(r,vec3(-.27,.87,-.34),vec3(3.,2.4,6.))
           + .12*windowLight(r,vec3(-.8,-.1,.6),vec3(5.,1.,5.));
-        color = mix(color,vec3(.971,.983,1.),.79*rim);
+        color = mix(color,vec3(1.,.951,.913),.79*rim);
       } else if (material == 3) {
-        color = vec3(.074,.264,.644);
+        color = vec3(.5,.137,.089);
       } else {
         float gloss = .5+.5*r.y;
-        color = mix(vec3(.04,.135,.48),vec3(.35,.84,1.), gloss);
-        color = mix(color, vec3(.03,.14,.63), smoothstep(.35,.68,gloss));
-        color += vec3(.36,.45,.42) * smoothstep(.63,1.,gloss);
+        color = mix(vec3(.31,.043,.059),vec3(1.,.56,.176), gloss);
+        color = mix(color, vec3(.62,.1,.048), smoothstep(.35,.68,gloss));
+        color += vec3(.42,.352,.24) * smoothstep(.63,1.,gloss);
         color += .58*high + .71*left + .75*strip;
         color += .35*rim;
         float light = pow(clamp(.5+.5*n.y,0.,1.),1.9);
-        vec3 ice = mix(vec3(.25,.56,.995), vec3(.877,1.,1.), 1. - light);
-        vec3 glass = mix(ice,color,.49+.475*rim);
-        glass += vec3(.254,.273,.194)*pow(1.-abs(dot(r,vec3(.4,.9,-.09))),12.);
+        vec3 amber = mix(vec3(.992,.471,.18), vec3(1.,.894,.65), 1. - light);
+        vec3 glass = mix(amber,color,.49+.475*rim);
+        glass += vec3(.292,.19,.123)*pow(1.-abs(dot(r,vec3(.4,.9,-.09))),12.);
         glass += high*.94 + .4*strip + .35*left;
-        color = mix(glass,vec3(.076,.354,.827),.405*rim);
+        color = mix(glass,vec3(.68,.155,.082),.405*rim);
         color += .4*pow(rim,9.);
       }
       gl_FragColor = vec4(color,1.);

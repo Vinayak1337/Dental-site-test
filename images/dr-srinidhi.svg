@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="492" viewBox="0 0 840 492">
+  <defs><linearGradient id="wash" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff0df"/><stop offset="1" stop-color="#f9c6a8"/></linearGradient></defs>
+  <path fill="url(#wash)" d="M0 0h840v492H0z"/>
+  <g transform="translate(420 204)" stroke="#a9442e" stroke-width="2" fill="none"><circle r="114" opacity=".38"/><circle r="90" opacity=".5"/><path d="M-148 0h296M0-148v296" opacity=".25"/><path d="M0-42c-45-27-70 13-51 52 8 16 15 48 27 48 8 0 8-24 14-38 6-14 14-14 20 0 6 14 6 38 14 38 12 0 19-32 27-48C70-29 45-69 0-42Z" stroke-width="4"/><path d="M-17-29q17 9 34 0"/></g>
+  <text x="420" y="393" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" fill="#67251c">Dr. Srinidhi S. R.</text>
+</svg>

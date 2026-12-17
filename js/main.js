@@ -19,42 +19,61 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-matchMedia('(min-width: 901px)').addEventListener('change', () => {
+matchMedia('(min-width: 1201px)').addEventListener('change', () => {
   menu.open = false;
 });
 
-// Keep links to the original guide, directory and location useful.
-const redirects = new Map([
-  ['#fees', '#care'],
-  ['#specialities', '#care'],
-  ['#about', '#dentists'],
-  ['#clinic-info', '#location'],
-]);
+// The slide can be adjusted with touch, mouse, or the native range keys.
+const comparison = document.querySelector('.comparison');
+const slider = comparison.querySelector('input');
+const updateComparison = () => comparison.style.setProperty('--split', slider.value + '%');
+slider.addEventListener('input', updateComparison);
+updateComparison();
 
-function redirectSection() {
-  const section = redirects.get(location.hash);
-  if (section) location.replace(section);
+// Horizontal browsing, without an auto-advancing timer. Without script the
+// same patient stories are readable via native horizontal scrolling.
+const stories = document.querySelector('.stories-scroll');
+const cards = Array.from(stories.querySelectorAll('.story-slide'));
+const dots = document.querySelector('#testimonialDots');
+const previous = document.querySelector('#prevTestimonialBtn');
+const next = document.querySelector('#nextTestimonialBtn');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const go = (index) => {
+  stories.scrollTo({
+    left: cards[index].offsetLeft - cards[0].offsetLeft,
+    behavior: motion.matches ? 'instant' : 'smooth',
+  });
+};
+let active = 0;
+const dotButtons = [];
+for (const [index] of cards.entries()) {
+  const dot = document.createElement('button');
+  dot.type = 'button';
+  dot.setAttribute('aria-label', `Go to testimonial slide ${index + 1}`);
+  dot.addEventListener('click', () => go(index));
+  dots.append(dot);
+  dotButtons.push(dot);
 }
-redirectSection();
-window.addEventListener('hashchange', redirectSection);
-
-// No health information, tracking, or storage: only the four displayed prompts.
-const copyButton = document.querySelector('#copy-questions');
-const statusLine = document.querySelector('.status');
-const questions = document.querySelector('#question-list');
-
-copyButton.hidden = false;
-copyButton.addEventListener('click', async () => {
-  const text = Array.from(questions.children, (item) => item.textContent).join('\n');
-  try {
-    await navigator.clipboard.writeText(text);
-    statusLine.textContent = 'Copied. Paste into your notes to take along.';
-  } catch {
-    const selection = window.getSelection();
-    selection?.selectAllChildren(questions);
-    statusLine.textContent = 'Use your device’s Copy command to save these questions.';
-  }
-});
+function updateStories() {
+  const indexAt = (position) => {
+    const x = position + cards[0].offsetLeft;
+    return cards.findIndex((card, i) => !cards[i + 1] || x < (card.offsetLeft + cards[i + 1].offsetLeft) / 2);
+  };
+  active = indexAt(stories.scrollLeft);
+  const last = indexAt(stories.scrollWidth - stories.clientWidth);
+  dotButtons.forEach((button, i) => {
+    button.hidden = i > last;
+    button.setAttribute('aria-current', String(i === active));
+  });
+  previous.disabled = stories.scrollLeft <= 1;
+  next.disabled = stories.scrollLeft + stories.clientWidth >= stories.scrollWidth - 2;
+}
+previous.addEventListener('click', () => go(Math.max(0, active - 1)));
+next.addEventListener('click', () => go(Math.min(cards.length - 1, active + 1)));
+stories.addEventListener('scroll', updateStories, { passive: true });
+addEventListener('resize', updateStories);
+document.querySelector('.stories').classList.add('stories-ready');
+updateStories();
 
 // Keep layout and all patient actions independent of the renderer. Even a
 // low-power visitor who never uses the model pays for just the poster.
