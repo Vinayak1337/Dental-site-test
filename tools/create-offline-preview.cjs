@@ -8,7 +8,7 @@ const doc=read('index.html')
   .replace(/^\s*<link\b[^>]+rel="preload"[^>]*>/gm,'')
   .replace(/<link rel="stylesheet"[^>]*>/,()=>'<style>\n'+style+'\n</style>')
   .replace(/\s*<script src="js\/main\.js" defer(?:="[^"]*")?><\/script>/,'')
-  .replace(/(images\/[\w-]+\.(?:webp|svg)|js\/enamel\.js)/g,data)
+  .replace(/(images\/[\w-]+\.(?:webp|svg)|js\/study\.js)/g,data)
   .replace('</body>',()=>'<script>\n'+read('js/main.js')+'\n</script>\n</body>')
   .replace('</html>',()=>'<!--\n'+read('fonts/dm-sans-LICENSE.txt')+'\n'+read('fonts/instrument-serif-LICENSE.txt')+'\n-->\n</html>');
 const out=process.argv[2];

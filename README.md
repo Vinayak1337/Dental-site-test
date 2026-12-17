@@ -1,38 +1,23 @@
-# Srinidhi Dental Clinic — Copper Enamel
+# Srinidhi Dental Clinic — Porcelain Atelier
 
-Mobile-first design preview, not a new or published clinic site. Copper Enamel uses the wording from the [original master commit](https://github.com/Soham947/Dental-site-test/tree/7bfd374c7bc9baf6359ef3a92c54c14d2454eaf6) and the original indexed 3D artwork from Enamel Studio, re-shaded in ivory and copper with a matching poster.
+A fresh, mobile-first design proposal. It carries forward selected patient-facing information from [the original master copy](https://github.com/Soham947/Dental-site-test/tree/7bfd374c7bc9baf6359ef3a92c54c14d2454eaf6) and an orange-red palette, not the earlier source layout, navigation, widgets, stock photos, or halo illustration. It puts the clinic address, appointment links and an indicative fee alongside a new 3D study, then presents treatment categories and a simple dentist directory.
 
-## Open
+## Open and use
 
-Open `index.html` directly or start a static server with `python3 -m http.server 8000 --bind 127.0.0.1`. There is no app dependency, build step, hosted font, tracking, local booking system, or patient-data collection. Booking and directions keep the original outbound Practo and Google Maps destinations.
+Open `index.html` or run `python3 -m http.server 8000 --bind 127.0.0.1` from this directory. No dependency install or build step is needed. There is no analytics, tracking, local booking form, or data collection.
 
-- The optional sculpture uses real WebGL geometry: turn it, drag horizontally, or toggle Mesh. The renderer is loaded only on interaction. The mobile poster is about 29 KB, the render size is capped, and there is no animation without user input. Reduced motion, hidden/offscreen states and lost graphics contexts use the existing fallback behaviour.
-- All five exact treatment panels are present as native radio-controlled views, along with native FAQ disclosures and a scrollable story collection. No JS is needed for booking, directions, menu, treatment selection, FAQs, or reading the testimonials.
-- The original fee-estimator script had no corresponding controls in master. This preview does not invent treatment prices or expose the unreachable calculator.
+- **Side view** switches the six original, indexed ceramic crown meshes to a second angle on the sculpted terracotta plinth. Press it again to return. The pictured scene is the same rendered geometry, not patient imagery. No WebGL code loads until you press the control. It draws only during a short transition (or on an actual resize), observes visibility, and falls back to the matching still for unavailable or lost WebGL. Reduced motion uses single-frame changes.
+- No JavaScript is needed for the booking links, directions, reading about care or dentist profiles.
+- The [clinic's Practo listing](https://www.practo.com/pune/clinic/dr-srinidhi-s-dental-clinic-karvenagar) lists the address, specialties, hours and indicative ₹500 consultation. Listings and schedules can change: check with the clinic before publication. No phone is included; the old placeholder number was not carried forward. The copy does not repeat experience counts, pain or recovery guarantees, unverifiable results, or testimonial claims.
 
-### Before publishing
+## QA and portable preview
 
-Original clinical claims, credentials, numbers, hours, prices, ratings and patient quotes were **not re-verified**. Draft spelling and placeholder copy were intentionally kept; confirm permission and accuracy with the clinic and verify clinical claims with a clinician before a production deployment. Design-only disclosures in the page are not changes to the original clinic copy.
+The site was checked in Chromium across 35 widths from 320–2560 CSS pixels with keyboard and touch controls, reduced motion, disabled JavaScript, absent WebGL, and lost/restored WebGL contexts. Automated WCAG 2.x A/AA scans on 320, 390 and 1440 px reported no violations. A cold 390 px mobile emulation served about 92 KB before model interaction. These are laboratory browser checks, not physical-device or field measurements.
 
-The three original “Call”/“Call Now” labels are displayed but inactive; they cannot dial an unverified number. The former destination is retained for audit only, in `data-original-href`. The original doctors' image placeholders are local editorial nameplates, not portraits.
-
-The three [originally referenced Unsplash files](https://github.com/Soham947/Dental-site-test/blob/7bfd374c7bc9baf6359ef3a92c54c14d2454eaf6/index.html) are locally re-encoded for the preview, not verified clinic photographs or treatment outcomes. The original map screenshot was re-encoded without cropping. Review media and testimonial permissions before launch. The preview uses `noindex,nofollow`, not an access-control setting.
-
-### Verification
-
-For source copy parity, with Python and lxml installed:
+Generate an offline preview from the project root:
 
 ```sh
-git show 7bfd374c7bc9baf6359ef3a92c54c14d2454eaf6:index.html > /tmp/srinidhi-master.html
-python3 tools/check-copy.py /tmp/srinidhi-master.html index.html
+node tools/create-offline-preview.cjs ./Srinidhi-Atelier-preview.html
 ```
 
-The audit compares the 1,475 original body words in order, preserving punctuation, case and duplicates, together with 34 link labels/destinations, original image alt text, and metadata. It prints the explicit design additions and checks that the legacy phone links are inert. Interactive QA compared all five procedure states against the master page's own rendering script and all four original FAQ answers. Forty-one widths from 320–2560 px, keyboard and touch, disabled/lost WebGL, reduced motion and JavaScript-disabled views were checked in Chromium. These are emulated browser tests, not physical-device or production measurements.
-
-To create a self-contained offline preview (the external Practo and Maps links still require a connection):
-
-```sh
-node tools/create-offline-preview.cjs ./Srinidhi-Copper-preview.html
-```
-
-DM Sans and Instrument Serif Italic are locally subsetted; their SIL Open Font Licenses are in `fonts/`.
+The preview bundles the page, fonts, poster, and mesh code in one HTML file. Practo and Google Maps still require a connection. DM Sans and Instrument Serif use the local SIL Open Font Licenses in `fonts/`.
